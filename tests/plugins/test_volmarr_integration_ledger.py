@@ -271,7 +271,7 @@ def test_cli_engines_show_and_unknown(mods, capsys):
     assert payload["pinned"] == "89ed09394c7e13b2e63f91e342fbab8ff9890cbc"
     assert _run_cli(mods, ["engines", "show", "Kista"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "41a6d65863af9ec5d41ca148828a0b6863605b86"
+    assert payload["pinned"] == "4ab6c04b88140bd435fa8bee64601ff34c66f387"
     assert _run_cli(mods, ["engines", "show", "Astrology Engine"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["pinned"] == "bb4ede4fbb326d21df34a5ca0ca6e343f4f49fbe"
