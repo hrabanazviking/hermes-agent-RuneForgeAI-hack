@@ -325,10 +325,25 @@ def _get_lock_dir() -> Path:
     means "one per host per OS user". Holds the token-scoped locks (:func:`acquire_scoped_lock`)
     and the host-role lock + rendezvous record (``gateway/host_rendezvous.py``); the per-home
     ``gateway.pid``/``gateway.lock`` above deliberately stay under each profile's HERMES_HOME.
+
+    Multi-instance installs (Volmarr mod, 2026-11-29): a process serving a NON-native
+    hermes root -- a separate install folder such as ``~/.hermes_Vedis_Ljosvefja`` --
+    scopes its rendezvous dir under that root instead of the shared per-user XDG
+    location, so two installs of the same OS user can run side by side, each with its
+    own host gateway, and never fight over one singleton. Profiles of the native root
+    (and of any one custom root) still share their root's rendezvous, unchanged.
     """
     override = os.getenv("HERMES_GATEWAY_LOCK_DIR")
     if override:
         return Path(override)
+    try:
+        from hermes_constants import get_default_hermes_root
+
+        _root = get_default_hermes_root()
+        if _root.resolve(strict=False) != _get_platform_default_hermes_home().resolve(strict=False):
+            return _root / _LOCKS_DIRNAME
+    except Exception:
+        pass
     # XDG spec: a relative $XDG_STATE_HOME is INVALID and must be ignored. Honouring one made the
     # lock dir CWD-relative, so two serves started from different directories shared no singleton.
     state_home_env = os.getenv("XDG_STATE_HOME") or ""

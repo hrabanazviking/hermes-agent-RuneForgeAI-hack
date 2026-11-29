@@ -332,9 +332,31 @@ def test_relative_xdg_state_home_is_ignored(monkeypatch, tmp_path):
     monkeypatch.delenv("HERMES_GATEWAY_LOCK_DIR", raising=False)
     monkeypatch.setenv("XDG_STATE_HOME", "relative/state")
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    # The XDG location serves the NATIVE install; pin this process to the native root
+    # (the patched home's .hermes) so the multi-instance scoping stays out of the way.
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path / ".hermes"))
 
     assert status._get_lock_dir().is_absolute()
     assert status._get_lock_dir() == tmp_path / ".local" / "state" / "hermes" / status._LOCKS_DIRNAME
+
+
+def test_non_native_root_scopes_lock_dir_under_the_root(monkeypatch, tmp_path):
+    """Multi-instance installs (Volmarr mod, 2026-11-29): a process serving a NON-native
+    hermes root scopes its rendezvous dir under that root, so two installs of the same
+    OS user run side by side, each with its own host gateway. Profiles of the custom
+    root share the root's rendezvous."""
+    from gateway import status
+
+    monkeypatch.delenv("HERMES_GATEWAY_LOCK_DIR", raising=False)
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    root = tmp_path / ".hermes_Vedis_Ljosvefja"
+    monkeypatch.setenv("HERMES_HOME", str(root))
+    assert status._get_lock_dir() == root / status._LOCKS_DIRNAME
+
+    (root / "profiles").mkdir(parents=True)
+    (root / "config.yaml").write_text("", encoding="utf-8")
+    monkeypatch.setenv("HERMES_HOME", str(root / "profiles" / "vedis"))
+    assert status._get_lock_dir() == root / status._LOCKS_DIRNAME
 
 
 def _gateway_record(*, pid: int, create_time, start_time, home: str) -> hr.HostRecord:

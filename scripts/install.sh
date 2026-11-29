@@ -28,6 +28,7 @@ INSTALL_COMMIT=""
 CHANNEL="${HERMES_INSTALL_CHANNEL:-}"
 INSTALL_DIR="${HERMES_INSTALL_DIR:-}"
 HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
+BIN_NAME="${HERMES_BIN_NAME:-}"
 STAGE=""
 WANT_MANIFEST=false
 JSON=false
@@ -45,7 +46,7 @@ INSTALL_IN_STAGE=false
 
 while [ $# -gt 0 ]; do
     case "$1" in
-        --branch|-Branch|--commit|-Commit|--channel|-Channel|--dir|--hermes-home|-HermesHome|--stage|-Stage)
+        --branch|-Branch|--commit|-Commit|--channel|-Channel|--dir|--hermes-home|-HermesHome|--stage|-Stage|--bin-name|-BinName)
             option="$1"
             if [ $# -lt 2 ] || [ -z "$2" ] || [[ "$2" == -* ]]; then
                 printf '%s needs a value\n' "$option" >&2
@@ -58,6 +59,7 @@ while [ $# -gt 0 ]; do
                 --dir) INSTALL_DIR="$2" ;;
                 --hermes-home|-HermesHome) HERMES_HOME="$2" ;;
                 --stage|-Stage) STAGE="$2" ;;
+                --bin-name|-BinName) BIN_NAME="$2" ;;
             esac
             shift 2 ;;
         --manifest|-Manifest) WANT_MANIFEST=true; shift ;;
@@ -70,7 +72,7 @@ while [ $# -gt 0 ]; do
         --verbose|-Verbose) VERBOSE=true; shift ;;
         -h|--help)
             echo "Usage: install.sh [--channel stable|main] [--branch NAME] [--commit SHA]"
-            echo "                  [--dir PATH] [--hermes-home PATH]"
+            echo "                  [--dir PATH] [--hermes-home PATH] [--bin-name NAME]"
             echo "                  [--manifest] [--stage NAME] [--json]"
             echo "                  [--non-interactive] [--include-desktop] [--verbose]"
             echo "                  [--skip-browser] [--skip-computer-use]"
@@ -78,6 +80,11 @@ while [ $# -gt 0 ]; do
             echo "  --channel       stable (default): the latest published release, then release"
             echo "                  to release. main: every commit. Also HERMES_INSTALL_CHANNEL;"
             echo "                  an explicit choice is saved like 'hermes update --set-channel'."
+            echo "  --bin-name      Also publish the hermes command under this extra name in"
+            echo "                  ~/.local/bin (e.g. hermes-vedis), so several installs can"
+            echo "                  coexist: the plain 'hermes' command follows the newest"
+            echo "                  install, a named one always runs its own install."
+            echo "                  Also HERMES_BIN_NAME."
             echo "  --skip-browser  Do not install the browser (Chromium). Alias: --no-playwright."
             echo "                  Remembered by later installs and 'hermes update';"
             echo "                  undo with 'hermes pm install chromium'."
@@ -1137,6 +1144,17 @@ stage_products() {
         "$boot_py" -I -B -X utf8 hermes_cli/source_completion.py "${args[@]}") \
         || fail "app products or command publication failed" products_build_failed
     wire_shell_path
+    if [ -n "$BIN_NAME" ]; then
+        case "$BIN_NAME" in
+            hermes|*[!a-zA-Z0-9._-]*|.*) fail "--bin-name must be a plain command name other than 'hermes': $BIN_NAME" products_build_failed ;;
+        esac
+        mkdir -p "$HOME/.local/bin"
+        printf '#!/bin/sh
+exec "%s/.hermes/bin/hermes" "$@"
+' "$INSTALL_DIR" > "$HOME/.local/bin/$BIN_NAME"
+        chmod +x "$HOME/.local/bin/$BIN_NAME"
+        log_success "instance command published: $BIN_NAME -> $INSTALL_DIR"
+    fi
     log_success "app products and hermes command ready"
 }
 
