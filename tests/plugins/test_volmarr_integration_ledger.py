@@ -247,19 +247,19 @@ def test_cli_engines_status_json(mods, capsys):
     assert payload["engine_count"] == 30
     assert payload["status"] == "ok"
     assert payload["first_pins"]["Hamr"] == (
-        "f77aa588601b38a69b6c1fc0a6733ed5e95dffa8")
+        "11493a4616e23155220a3aa51a0aff128902d4b1")
 
 
 def test_cli_engines_show_and_unknown(mods, capsys):
     assert _run_cli(mods, ["engines", "show", "Verdandi"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "2fc9db8bf555546ab96084f74b1d442b8e1c7a63"
+    assert payload["pinned"] == "0c8038bf11d900e0c4cf0961b6c1544acff16dec"
     assert _run_cli(mods, ["engines", "show", "Project A.E.S.I.R."]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "d9f88b9a65531dfaf48b22df167d75d45d43ca50"
+    assert payload["pinned"] == "bf17778e23dced41826c4ce133faa1b90af4e5e7"
     assert _run_cli(mods, ["engines", "show", "Bifrost"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "99988dbb638d1b4f35f4a07590d61ad08b72ebd8"
+    assert payload["pinned"] == "a5b2f82f2349f1239d677fb0d134be6e1891d2e6"
     assert _run_cli(mods, ["engines", "show", "MemPalace"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["pinned"] == "0ed1be82dcbe4f59081b87c4eaa0986af0768ff4"
@@ -268,40 +268,40 @@ def test_cli_engines_show_and_unknown(mods, capsys):
     assert payload["pinned"] == "90f4edcede4c6a665fccb747417ebe6c1db56f4d"
     assert _run_cli(mods, ["engines", "show", "WYRD Protocol"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "89ed09394c7e13b2e63f91e342fbab8ff9890cbc"
+    assert payload["pinned"] == "663e97d0c05408d9a8df13f920c416d0f5080c6b"
     assert _run_cli(mods, ["engines", "show", "Kista"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["pinned"] == "02c59c8bcc472aa02038d3f8e62d9c72d966f20d"
     assert _run_cli(mods, ["engines", "show", "Astrology Engine"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "bb4ede4fbb326d21df34a5ca0ca6e343f4f49fbe"
+    assert payload["pinned"] == "eb2d48c481d6dc5f0460123e729e02b6746e1abb"
     assert _run_cli(mods, ["engines", "show", "RuneTarotEngine"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "432e461136ba58cb3e507bb9cd86b4bb2faba80b"
+    assert payload["pinned"] == "e13e4b5c52105e883d8c1a73950775e09d6e8cb4"
     assert _run_cli(mods, ["engines", "show", "Seidr Engine"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "fdc2b3c85c62982a4550dfe476751287d723519d"
+    assert payload["pinned"] == "c562b9040e6b904477fae9a40771cdae4d8fe0da"
     assert _run_cli(mods, ["engines", "show", "SRD data (dnd-5e-srd)"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "2e62e0413061c2443e21369cdc074c7a7356a857"
+    assert payload["pinned"] == "3641fe6a436f52190624de222fcc3b134682df2c"
     assert _run_cli(mods, ["engines", "show", "Sagnaskemma engine"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "a1f474f4b8803b7003b35b09f486a53145545685"
+    assert payload["pinned"] == "84b8f14d882164aaf1b83620792f99ee913b2450"
     assert _run_cli(mods, ["engines", "show", "Hamr"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "f77aa588601b38a69b6c1fc0a6733ed5e95dffa8"
+    assert payload["pinned"] == "11493a4616e23155220a3aa51a0aff128902d4b1"
     assert _run_cli(mods, ["engines", "show", "Seidr-Smidja"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "32cdbd7a87358bc1f6f046c4e1449c35f4d5d40a"
+    assert payload["pinned"] == "d491eb81657eafbd1d77f71a1e68a90edeea7a55"
     assert _run_cli(mods, ["engines", "show", "AIAvatarKit"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "9295e096169316ec19e9fa712e52733d912fd5e7"
+    assert payload["pinned"] == "ac9c5771de26f632cfc0f8a295ca8ed4dcb5dfe5"
     assert _run_cli(mods, ["engines", "show", "OmniVoice"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "a4068c820f21307df337e34f67d3dda443735ad4"
+    assert payload["pinned"] == "7b1b2c338f8eed4093670c32b433907576ebff7c"
     assert _run_cli(mods, ["engines", "show", "Open-LLM-VTuber"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["pinned"] == "19b58b1f6c01e082289fce089392997b9d14fbc4"
+    assert payload["pinned"] == "724b974860b799ba37efa964c3cf44449e36f705"
     assert _run_cli(mods, ["engines", "show", "NoSuchEngine"]) == 1
     capsys.readouterr()
 

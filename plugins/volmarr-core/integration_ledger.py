@@ -10,7 +10,11 @@ day after the tree had landed on this host). The registry
 - loads and schema-validates the promoted lock (a DRAFT lock is refused
   by name -- an unverified lock must never be served as verified);
 - checks the seven E0 first pins byte-for-byte (they were established
-  by Team 09 at E0 on 2026-11-07 and must never drift silently);
+  by Team 09 at E0 on 2026-11-07 and must never drift silently); the
+  guarded values were revised exactly once, at the E.19 lock revision
+  (2026-11-29, Volmarr's order: mass integration refresh), with the
+  original E0 values preserved in E0_FIRST_PINS below and in
+  docs/modernization/E19_VEDIS_INSTANCE_REFRESH.md;
 - refuses the superseded ravens-absent claim anywhere in a ravens row
   (disk proof, W02: ``~/ravens`` at fc761f0 is present on
   purplelongship, byte-identical to the VM canonical tree);
@@ -65,7 +69,15 @@ VERIFICATION_STATES = frozenset(
 # These engines had NO pin recorded anywhere in this fork before E0;
 # they are first pins, not long-standing pins, and must never be
 # presented as such -- or drift without a new lock revision.
-FIRST_PINS = {
+#
+# E.19 LOCK REVISION (2026-11-29, Volmarr's direct order -- the mass
+# integration refresh before the Vedis Ljosvefja instance install):
+# the seven guarded pins were moved to their repos' current HEADs in
+# the open, as a new lock revision, exactly as this guard exists to
+# force. The original E0 values are preserved byte-for-byte in
+# E0_FIRST_PINS (and in docs/modernization/E19_VEDIS_INSTANCE_REFRESH.md);
+# FIRST_PINS now guards the E.19 values against any further silent drift.
+E0_FIRST_PINS = {
     "RuneTarotEngine": "432e461136ba58cb3e507bb9cd86b4bb2faba80b",
     "Seidr Engine": "fdc2b3c85c62982a4550dfe476751287d723519d",
     "Hamr": "f77aa588601b38a69b6c1fc0a6733ed5e95dffa8",
@@ -73,6 +85,16 @@ FIRST_PINS = {
     "AIAvatarKit": "9295e096169316ec19e9fa712e52733d912fd5e7",
     "OmniVoice": "a4068c820f21307df337e34f67d3dda443735ad4",
     "ChatIndex": "7df2c9208db6f113f85a6c09295bec7f0f2114e7",
+}
+
+FIRST_PINS = {
+    "RuneTarotEngine": "e13e4b5c52105e883d8c1a73950775e09d6e8cb4",
+    "Seidr Engine": "c562b9040e6b904477fae9a40771cdae4d8fe0da",
+    "Hamr": "11493a4616e23155220a3aa51a0aff128902d4b1",
+    "Seidr-Smidja": "d491eb81657eafbd1d77f71a1e68a90edeea7a55",
+    "AIAvatarKit": "ac9c5771de26f632cfc0f8a295ca8ed4dcb5dfe5",
+    "OmniVoice": "7b1b2c338f8eed4093670c32b433907576ebff7c",
+    "ChatIndex": "c6fd02a1738788745c2f8fd4d453df43b2a7dcc9",
 }
 
 RAVENS_TREE_HEAD = "fc761f020b39f9be875310d271aac7423239d5f8"
@@ -302,6 +324,7 @@ def integration_status(
         "engine_count": len(rows),
         "verification_counts": counts,
         "first_pins": dict(FIRST_PINS),
+        "e0_first_pins": dict(E0_FIRST_PINS),
         "ravens_tree": ravens,
         "problems": problems,
         "engines": rows,
