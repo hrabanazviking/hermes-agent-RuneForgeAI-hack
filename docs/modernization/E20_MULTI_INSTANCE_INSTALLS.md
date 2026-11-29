@@ -60,3 +60,39 @@ individually launchable after later installs land. First use:
   by a hash of the canonical install path) already tracks many
   installs; `~/.hermes/installs/` on the survey machine held 16.
 - The gateway's API/webapp ports were already per-root config.
+
+## First instance - Vedis Ljosvefja (installed 2026-11-29)
+
+- Root: `~/.hermes_Vedis_Ljosvefja`; checkout inside at
+  `hermes-agent` @ dd54416572 (branch yrsa/vedis-hermes);
+  bootstrap marker pinned to that commit.
+- Installed with the stock installer, non-interactively:
+  `HERMES_HOME=~/.hermes_Vedis_Ljosvefja HERMES_REPO_URL=<fork>
+  bash scripts/install.sh --branch yrsa/vedis-hermes
+  --bin-name hermes-vedis --non-interactive --skip-computer-use`.
+  The setup and gateway-service stages were skipped by
+  `--non-interactive`: NO systemd unit exists for this instance; it
+  runs only as a plain process. The default install's `hermes`
+  command was not repointed; hers is `hermes-vedis`.
+- Personality: her full character scroll is the root's `SOUL.md`
+  (68,125 bytes, sha256 0d663b905f50765761e9f7279319c04693531202208c050e8709104ea29e677a;
+  the installer's default SOUL is preserved as `SOUL.default.bak`).
+  `context_file_max_chars: 131072` is pinned in her config.yaml -
+  the default cap (61,440) truncated her 67,460-char scroll.
+- Inference (config/env only): model block provider `custom`,
+  base_url = the house Gufo endpoint on purpleraider, model
+  `gemma-4-26B-A4B-it-heretic.Q8_0`; `.env` carries OPENAI_BASE_URL,
+  a placeholder key (the endpoint needs none), API_SERVER_PORT=8643;
+  config.yaml platforms.api_server extra port 8643, webapp port 9121.
+- Proof (real, 2026-11-29): two `hermes-vedis chat --oneshot`
+  exchanges through Gufo, both answered in character (identity,
+  light-web gift, and - after the context-cap fix - facts from the
+  scroll's final sections: the Cabinet of Cruelty; eleven findings
+  about Yrsa's House, nine mended, two defended). Her host gateway's
+  rendezvous record landed in `<root>/gateway-locks/` (mod 1, live).
+  Footprint: ~475 MB RSS across the instance's processes at proof
+  time; 3.6 GB on disk; gateway stopped afterwards - the instance is
+  installed, startable, and NOT running.
+- Start: `HERMES_HOME=~/.hermes_Vedis_Ljosvefja hermes-vedis chat`
+  (or `hermes-vedis gateway run` for her gateway on port 8643).
+  Stop: exit the chat / SIGTERM the process; nothing revives it.
