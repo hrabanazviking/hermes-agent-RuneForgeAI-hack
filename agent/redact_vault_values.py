@@ -21,6 +21,7 @@ import threading
 # (which would also confirm to B that the bytes exist), and bounded per profile: a fill-heavy
 # session evicts its oldest entries rather than growing forever.
 _VAULT_REDACTION_MAX_PER_PROFILE = 64
+REDACTED_VAULT_VALUE = "«redacted-vault-secret»"
 _VAULT_REDACTION_VALUES: dict = {}  # profile home → ordered {value: None}
 _VAULT_REDACTION_LOCK = threading.Lock()
 
@@ -28,6 +29,10 @@ _VAULT_REDACTION_LOCK = threading.Lock()
 def _vault_scope(scope=None) -> str:
     from hermes_constants import hermes_home_key
     return hermes_home_key(scope)
+
+
+def vault_scope() -> str:
+    return _vault_scope()
 
 
 def register_vault_redaction_value(value, *, scope=None) -> None:
@@ -56,14 +61,19 @@ def clear_vault_redaction_values(*, scope=None) -> None:
         _VAULT_REDACTION_VALUES.pop(_vault_scope(scope), None)
 
 
+def vault_values(scope: str) -> tuple[str, ...]:
+    """The vault values registered for the profile home *scope*, longest first (a substring never
+    shadows its superstring)."""
+    with _VAULT_REDACTION_LOCK:
+        bucket = _VAULT_REDACTION_VALUES.get(scope)
+        return tuple(sorted(bucket, key=len, reverse=True)) if bucket else ()
+
+
 def redact_registered_vault_values(text: str, *, scope=None) -> str:
     """Exact-substring scrub of every vault secret value registered for the current profile."""
     if not isinstance(text, str) or not text:
         return text
-    with _VAULT_REDACTION_LOCK:
-        bucket = _VAULT_REDACTION_VALUES.get(_vault_scope(scope))
-        values = sorted(bucket, key=len, reverse=True) if bucket else ()  # longest first: a substring never shadows its superstring
-    for value in values:
+    for value in vault_values(_vault_scope(scope)):
         if value in text:
-            text = text.replace(value, "«redacted-vault-secret»")
+            text = text.replace(value, REDACTED_VAULT_VALUE)
     return text
