@@ -44,7 +44,7 @@ def _bool(value: Any, default: bool) -> bool:
 
 
 def _tts_status(tts_config: dict[str, Any]) -> dict[str, Any]:
-    from tools.tts_command_provider import (
+    from speech.command_provider import (
         BUILTIN_TTS_PROVIDERS,
         _resolve_command_provider_config,
     )
@@ -70,10 +70,10 @@ def _tts_status(tts_config: dict[str, Any]) -> dict[str, Any]:
 
 
 def _stt_status(stt_config: dict[str, Any]) -> dict[str, Any]:
-    from tools.transcription_command import _resolve_command_stt_provider_config
-    from tools.transcription_common import BUILTIN_STT_PROVIDERS
-    from tools.transcription_tools import _get_provider, is_stt_enabled
-    from tools.voice_mode import (
+    from speech.transcription.command import _resolve_command_stt_provider_config
+    from speech.transcription.settings import BUILTIN_STT_PROVIDERS
+    from speech.transcription.transcriber import _get_provider, is_stt_enabled
+    from speech.voice.mode import (
         _audio_available,
         _termux_voice_capture_available,
         check_voice_requirements,
@@ -161,7 +161,7 @@ def build_voice_readiness_handler():
                     "engine": "Hermes Agent",
                     "apis": [
                         "hermes_cli.config.load_config_readonly",
-                        "tools.voice_mode.check_voice_requirements",
+                        "speech.voice.mode.check_voice_requirements",
                     ],
                 },
             }

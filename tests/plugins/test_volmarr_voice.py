@@ -165,7 +165,7 @@ def test_real_discovery_reports_active_profile_a_b_a_without_voice_operations(tm
 
 def test_real_discovery_completes_provider_free_stt_to_tts_dispatch(tmp_path):
     from hermes_cli.plugins import PluginManager
-    from tools.transcription_tools import transcribe_audio
+    from speech.transcription.transcriber import transcribe_audio
     from tools.tts_tool import text_to_speech_tool
 
     home = get_hermes_home()
